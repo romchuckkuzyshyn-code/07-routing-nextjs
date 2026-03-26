@@ -8,10 +8,14 @@ import { fetchNotes } from '@/lib/api';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useDebounce } from 'use-debounce';
-import css from '@/app/notes/page.module.css';
+import css from '@/app/notes/filter/[...slug]/page.module.css';
 import NoteList from '@/components/NoteList/NoteList';
 
-export default function NotesClient() {
+interface NotesClientProps {
+  category: string | undefined;
+}
+
+export default function NotesClient({ category }: NotesClientProps) {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [isOpenModal, setIsOpenModal] = useState(false);
@@ -20,11 +24,13 @@ export default function NotesClient() {
   const [value] = useDebounce(search, 500);
 
   const notesQuery = useQuery({
-    queryKey: ['fetchNotes', page, perPage, value],
-    queryFn: () => fetchNotes(page, perPage, value),
+    queryKey: ['fetchNotes', page, perPage, value, category],
+    queryFn: () => fetchNotes(page, perPage, value, category),
     placeholderData: keepPreviousData,
     refetchOnMount: false,
   });
+  console.log('notesQuery', notesQuery);
+  console.log('error', notesQuery.error);
 
   const notesResponse = notesQuery.data?.notes ?? [];
   const totalPages = notesQuery.data?.totalPages ?? 0;
@@ -53,10 +59,9 @@ export default function NotesClient() {
           />
         )}
         <button className={css.button} onClick={openModal}>
-          Create note +
+          Create note
         </button>
       </header>
-
       {notesResponse.length > 0 && <NoteList notes={notesResponse} />}
       {isOpenModal && (
         <Modal closeModal={closeModal}>

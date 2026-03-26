@@ -14,10 +14,12 @@ const url = baseUrl + endPoint;
 export const fetchNotes = async (
   page: number,
   perPage: number,
-  search?: string
+  search?: string,
+  tag?: string
 ) => {
+  console.log('fetchNotes called', { page, perPage, search, tag });
   const options = {
-    params: { page, perPage, search },
+    params: { page, perPage, search, tag },
     headers: {
       Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
     },

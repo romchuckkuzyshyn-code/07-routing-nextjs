@@ -8,3 +8,5 @@ export interface Note {
 }
 
 export type Tag = 'Work' | 'Personal' | 'Meeting' | 'Shopping' | 'Todo';
+
+export const tags: Tag[] = ['Work', 'Personal', 'Meeting', 'Shopping', 'Todo'];
